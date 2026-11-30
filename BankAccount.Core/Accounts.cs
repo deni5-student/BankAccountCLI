@@ -13,4 +13,17 @@ public class Account
 
         Balance += amount;
     }
+
+    public void Withdraw(decimal amount)
+    {
+        if (amount <= 0)
+        {
+            throw new ArgumentException("Udbetalingen skal være større end 0.", nameof(amount));
+        }
+        if (amount > Balance)
+        {
+            throw new InvalidOperationException("Udbetalingen overstiger saldoen.");
+        }
+        Balance -= amount;
+    }
 }
