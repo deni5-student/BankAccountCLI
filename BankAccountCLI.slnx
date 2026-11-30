@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BankAccount.CLI/BankAccount.CLI.csproj" />
+  <Project Path="BankAccount.Core/BankAccount.Core.csproj" />
+  <Project Path="BankAccount.Tests/BankAccount.Tests.csproj" />
+</Solution>
