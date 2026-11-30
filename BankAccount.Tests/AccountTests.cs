@@ -66,4 +66,54 @@ public class AccountTests
         // Act & Assert
         Assert.Throws<ArgumentException>(() => account.Withdraw(invalidAmount));
     }
+
+    [Fact]
+    public void Transfer_ValidAmount_TransfersFunds()
+    {
+        // Arrange
+        var account1 = new Account();
+        var account2 = new Account();
+        account1.Deposit(250m);
+
+        // Act
+        account1.Transfer(account2, 100m);
+
+        // Assert
+        Assert.Equal(150m, account1.Balance);
+        Assert.Equal(100m, account2.Balance);
+    }
+
+    [Fact]
+    public void deposit_ValidAmount_RecordsTransaction()
+    {
+        // Arrange
+        var account = new Account();
+        // Act
+        account.Deposit(250m);
+        account.Deposit(100m);
+        // Assert
+        Assert.Equal(2, account.Transactions.Count);
+        Assert.Equal("Deposit", account.Transactions[0].Type);
+        Assert.Equal(250m, account.Transactions[0].Amount);
+        Assert.Equal("Deposit", account.Transactions[1].Type);
+        Assert.Equal(100m, account.Transactions[1].Amount);
+    }
+
+    [Fact]
+    public void Withdraw_ValidAmount_RecordsTransaction()
+    {
+        // Arrange
+        var account = new Account();
+        account.Deposit(250m);
+
+        // Act
+        account.Withdraw(100m); // <-- Tilføj denne linje!
+
+        // Assert
+        Assert.Equal(2, account.Transactions.Count);
+        Assert.Equal("Deposit", account.Transactions[0].Type);
+        Assert.Equal(250m, account.Transactions[0].Amount);
+        Assert.Equal("Withdraw", account.Transactions[1].Type);
+        Assert.Equal(100m, account.Transactions[1].Amount);
+    }
 }
